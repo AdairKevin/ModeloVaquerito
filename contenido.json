@@ -43,8 +43,14 @@
     "titulo": "¡Estás invitado a mi rodeo!",
     "texto": "Habrá ponis, piñata, pastel y mucho espacio para correr. Ven con toda tu familia.",
     "familia": [
-      { "titulo": "Mis papás", "nombres": "Lucía Herrera y Diego Salas" },
-      { "titulo": "Mis padrinos", "nombres": "Rosa Salas y Tomás Herrera" }
+      {
+        "titulo": "Mis papás",
+        "nombres": "Lucía Herrera y Diego Salas"
+      },
+      {
+        "titulo": "Mis padrinos",
+        "nombres": "Rosa Salas y Tomás Herrera"
+      }
     ],
     "letrero": "Sábado 22 de mayo",
     "hora": "2:00 de la tarde"
@@ -76,20 +82,47 @@
   "cronograma": {
     "titulo": "Programa del rodeo",
     "actividades": [
-      { "hora": "2:00", "actividad": "Llegada de los vaqueros" },
-      { "hora": "2:30", "actividad": "Paseo en poni" },
-      { "hora": "4:00", "actividad": "Comida del rancho" },
-      { "hora": "5:00", "actividad": "¡A romper la piñata!" },
-      { "hora": "6:00", "actividad": "Las mañanitas y el pastel" }
+      {
+        "hora": "2:00",
+        "actividad": "Llegada de los vaqueros"
+      },
+      {
+        "hora": "2:30",
+        "actividad": "Paseo en poni"
+      },
+      {
+        "hora": "4:00",
+        "actividad": "Comida del rancho"
+      },
+      {
+        "hora": "5:00",
+        "actividad": "¡A romper la piñata!"
+      },
+      {
+        "hora": "6:00",
+        "actividad": "Las mañanitas y el pastel"
+      }
     ]
   },
   "galeria": {
     "titulo": "El vaquerito",
     "pista": "Desliza para ver más fotos",
     "fotos": [
-      { "foto": "./assets/img/foto1.webp", "alt": "Santiago con sombrero mirando los caballos tras la cerca", "pie": "Viendo a los caballos" },
-      { "foto": "./assets/img/foto2.webp", "alt": "Santiago caminando por el campo con camisa de cuadros", "pie": "De paseo" },
-      { "foto": "./assets/img/foto3.webp", "alt": "Santiago sentado con sombrero y botas", "pie": "Listo para el rodeo" }
+      {
+        "foto": "./assets/img/foto1.webp",
+        "alt": "Santiago con sombrero mirando los caballos tras la cerca",
+        "pie": "Viendo a los caballos"
+      },
+      {
+        "foto": "./assets/img/foto2.webp",
+        "alt": "Santiago caminando por el campo con camisa de cuadros",
+        "pie": "De paseo"
+      },
+      {
+        "foto": "./assets/img/foto3.webp",
+        "alt": "Santiago sentado con sombrero y botas",
+        "pie": "Listo para el rodeo"
+      }
     ]
   },
   "codigo": {
@@ -97,6 +130,13 @@
     "texto": "Ven de vaquero: sombrero, botas y paliacate. ¡Los niños también!",
     "regalosTitulo": "¿Regalo?",
     "regalosTexto": "Tu visita es lo más importante. Si quieres traerle algo, le encantan los caballos y los tractores."
+  },
+  "instagram": {
+    "titulo": "Fotos del rodeo",
+    "texto": "Sube tus fotos de la fiesta con este hashtag para que Santiago las vea todas.",
+    "hashtag": "#ElRodeoDeSantiago",
+    "link": "https://www.instagram.com/",
+    "boton": "Abrir Instagram"
   },
   "boletos": {
     "evento": "DEMO",
