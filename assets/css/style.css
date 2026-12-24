@@ -1,0 +1,837 @@
+/* =====================================================================
+   VAQUERITO · "El rodeo de Santiago"
+   ===================================================================== */
+.boton:focus-visible {
+  outline: 3px solid var(--paja);
+  outline-offset: 2px;
+}
+
+/* ===== 1. APERTURA: paliacate que se parte en diagonal ===== */
+.corral {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  color: var(--crema);
+  text-align: center;
+}
+.corral-mitad {
+  position: absolute;
+  inset: 0;
+  background: var(--paliacate) center / 88px, var(--rojo);
+  transition: transform 0.9s var(--ease-movimiento) 0.35s;
+}
+/* marco del paliacate: una orilla de puntitos como la tela real */
+.corral-mitad::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 3px dotted rgba(246, 236, 216, 0.85);
+  outline: 2px solid rgba(246, 236, 216, 0.85);
+  outline-offset: 6px;
+}
+.mitad-a {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.mitad-b {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.corral-arriba,
+.corral-instruccion {
+  position: relative;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--tinta);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+.corral-instruccion {
+  animation: late 1.6s ease-in-out infinite;
+}
+@keyframes late {
+  50% {
+    transform: scale(1.05);
+  }
+}
+/* La estrella de sheriff con la edad */
+.placa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  transition: transform 0.15s var(--ease-salida);
+}
+.placa svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--paja);
+  stroke: var(--tinta);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 6px 0 rgba(43, 29, 20, 0.45));
+}
+.placa span {
+  position: relative;
+  margin-top: 10px;
+  font-family: var(--font-titulo);
+  font-size: 4rem;
+  color: var(--tinta);
+}
+.placa:active {
+  transform: scale(0.95);
+}
+/* Al tocar: la estrella gira como moneda y las mitades se van en diagonal */
+.abierto .placa {
+  animation: moneda 0.7s var(--ease-movimiento) forwards;
+}
+@keyframes moneda {
+  60% {
+    transform: rotateY(360deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(360deg) scale(0.6);
+    opacity: 0;
+  }
+}
+.abierto .corral-arriba,
+.abierto .corral-instruccion {
+  opacity: 0;
+  animation: none;
+}
+.abierto .mitad-a {
+  transform: translate(-100%, -100%);
+}
+.abierto .mitad-b {
+  transform: translate(100%, 100%);
+}
+
+/* ===== 2. CARTEL DE RODEO ===== */
+.cartel {
+  padding: 30px 22px 40px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.35), transparent 70%),
+    var(--kraft);
+}
+.cartel-grito {
+  font-family: var(--font-titulo);
+  font-size: 1.6rem;
+  color: var(--rojo);
+  rotate: -4deg;
+}
+.cartel-presenta {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+/* foto con forma de puerta de granero y marco de cuerda */
+.cartel-foto {
+  position: relative;
+  width: 80%;
+  margin: 22px auto 0;
+  padding: 8px;
+  border-radius: 200px 200px 14px 14px;
+  background: var(--crema);
+  box-shadow: 0 0 0 4px var(--madera), 0 0 0 7px var(--crema), 0 12px 24px rgba(43, 29, 20, 0.3);
+}
+.cartel-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 192px 192px 8px 8px;
+}
+.cartel-nombre {
+  margin-top: 26px;
+  font-size: clamp(3.2rem, 17vw, 4.6rem);
+  color: var(--rojo);
+  text-shadow: 3px 3px 0 var(--tinta);
+  overflow-wrap: anywhere;
+}
+.cartel-cumple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.placa-chica {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+}
+.placa-chica svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--paja);
+  stroke: var(--tinta);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.placa-chica b {
+  position: relative;
+  margin-top: 6px;
+  font-family: var(--font-titulo);
+  font-weight: 400;
+  font-size: 2rem;
+}
+.cartel-fecha {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 16px;
+  background: var(--tela), var(--mezclilla);
+  color: var(--crema);
+  font-weight: 600;
+  rotate: 1.5deg;
+}
+
+/* ===== 3. MÚSICA: herradura ===== */
+.musica {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--crema);
+  box-shadow: 0 6px 0 var(--madera);
+}
+.herradura {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  transition: transform 0.15s var(--ease-salida);
+}
+.herradura:active {
+  transform: scale(0.93);
+}
+.herradura-dibujo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--madera);
+  transform-origin: 50% 90%;
+}
+.sonando .herradura-dibujo {
+  animation: mece 1.8s ease-in-out infinite;
+}
+@keyframes mece {
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+.herradura .icono-play,
+.herradura .icono-pausa {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin-top: 18px;
+  fill: var(--rojo);
+}
+.musica-cancion {
+  font-family: var(--font-titulo);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.musica-artista {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.musica-progreso {
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(43, 29, 20, 0.15);
+  overflow: hidden;
+}
+.musica-progreso span {
+  display: block;
+  height: 100%;
+  background: var(--rojo);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ===== 4. NOTA: bolsillo de mezclilla con costura ===== */
+.bolsillo {
+  margin: 40px 18px 0;
+  padding: 26px 24px 30px;
+  border-radius: 6px 6px 40px 40px;
+  background: var(--tela), var(--mezclilla);
+  color: var(--crema);
+  outline: 2px dashed var(--paja);
+  outline-offset: -10px;
+}
+.bolsillo h2 {
+  font-size: 1.4rem;
+  color: var(--paja);
+}
+.bolsillo p {
+  margin-top: 10px;
+  font-size: 1.12rem;
+}
+.firma {
+  font-weight: 800;
+  text-align: right;
+}
+
+/* ===== Secciones generales ===== */
+.seccion {
+  padding: 46px 22px 10px;
+}
+.titulo {
+  margin-bottom: 14px;
+  font-size: 1.85rem;
+  color: var(--tinta);
+}
+.seccion > p {
+  margin-top: 8px;
+}
+.texto-grande {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.subtitulo {
+  margin-top: 20px;
+  font-family: var(--font-titulo);
+  font-size: 1.2rem;
+}
+.familia {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.familia dt {
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rojo);
+}
+.familia dd {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+/* Letrero de madera con clavos */
+.letrero {
+  position: relative;
+  margin: 26px -4px 0;
+  padding: 20px 18px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #9c6a3f, var(--madera));
+  color: var(--crema);
+  text-align: center;
+  rotate: -1.2deg;
+  box-shadow: 0 8px 0 #5f3c21;
+}
+.clavo {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d9d2c3, #6f6659);
+}
+.clavo + .clavo {
+  left: auto;
+  right: 12px;
+}
+.letrero-fecha {
+  font-family: var(--font-titulo);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.letrero-hora {
+  font-weight: 600;
+}
+/* Cuenta regresiva: tablas de la cerca */
+.cerca-titulo {
+  margin-top: 36px;
+}
+.cerca {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.cerca::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  right: -22px;
+  top: 38%;
+  height: 12px;
+  background: var(--madera);
+}
+.cerca div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 16px 0 10px;
+  clip-path: polygon(50% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  background: linear-gradient(180deg, #f6ecd8, #ead9b8);
+}
+.cerca .time_number {
+  font-family: var(--font-titulo);
+  font-size: 1.8rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cerca small {
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+/* ===== 6. CALENDARIO sobre mezclilla ===== */
+.seccion-mezclilla {
+  margin-top: 40px;
+  padding-bottom: 40px;
+  background: var(--tela), var(--mezclilla);
+  color: var(--crema);
+}
+.seccion-mezclilla .titulo {
+  color: var(--crema);
+}
+.calendario {
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: var(--crema);
+  color: var(--tinta);
+}
+.cal-mes {
+  margin-bottom: 8px;
+  font-family: var(--font-titulo);
+  font-size: 1.25rem;
+  text-align: center;
+}
+.cal-dia-semana {
+  font-weight: 800;
+  font-size: 0.74rem;
+  color: var(--rojo);
+}
+.cal-evento b {
+  position: relative;
+  font-weight: 800;
+}
+.cal-evento svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  translate: -50% -52%;
+  fill: var(--paja);
+  stroke: var(--tinta);
+  stroke-width: 4;
+}
+.visible .cal-evento svg {
+  animation: estampa 0.5s var(--ease-salida) 0.3s both;
+}
+@keyframes estampa {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-30deg);
+  }
+}
+
+/* ===== 7. LUGAR ===== */
+.lugar {
+  position: relative;
+  padding: 22px 18px 22px;
+  border-radius: 14px;
+  background: var(--crema);
+  box-shadow: 0 6px 0 var(--madera);
+}
+.huellas {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.huellas svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--madera);
+}
+.huellas svg:nth-child(odd) {
+  translate: 0 6px;
+  rotate: -12deg;
+}
+.huellas svg:nth-child(even) {
+  rotate: 12deg;
+}
+.lugar-hora {
+  font-weight: 800;
+  color: var(--rojo);
+}
+.lugar h3 {
+  margin: 2px 0 6px;
+  font-family: var(--font-titulo);
+  font-size: 1.45rem;
+}
+.lugar .boton {
+  margin-top: 14px;
+}
+
+/* ===== 8. PROGRAMA: cartel tipográfico ===== */
+.programa {
+  margin: 46px 18px 0;
+  padding: 26px 18px 22px;
+  border: 3px solid var(--tinta);
+  background: var(--crema);
+  text-align: center;
+  box-shadow: 6px 6px 0 var(--rojo);
+}
+.programa h2 {
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--tinta);
+  font-size: 1.7rem;
+}
+.programa ol {
+  list-style: none;
+}
+.programa li {
+  display: grid;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(43, 29, 20, 0.25);
+}
+.programa li:last-child {
+  border-bottom: 0;
+}
+.programa-hora {
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--rojo);
+}
+.programa-act {
+  font-family: var(--font-titulo);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.programa li:nth-child(even) .programa-act {
+  font-family: var(--font-texto);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ===== 9. GALERÍA: instantáneas colgadas de una cuerda ===== */
+.tendedero {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin: 0 -22px;
+  padding: 26px 22px 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.tendedero::-webkit-scrollbar {
+  display: none;
+}
+.tendedero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 200%;
+  height: 4px;
+  background: repeating-linear-gradient(60deg, #c59a5d 0 4px, #8a6438 4px 8px);
+}
+.instantanea {
+  position: relative;
+  flex: none;
+  width: 68%;
+  padding: 10px 10px 14px;
+  background: #fffaf0;
+  box-shadow: 0 8px 18px rgba(43, 29, 20, 0.25);
+  scroll-snap-align: center;
+}
+.instantanea::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 14px;
+  height: 26px;
+  translate: -50% 0;
+  border-radius: 3px;
+  background: var(--madera);
+}
+.instantanea:nth-child(odd) {
+  rotate: -2deg;
+}
+.instantanea:nth-child(even) {
+  rotate: 2deg;
+}
+.instantanea img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.instantanea figcaption {
+  margin-top: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+.pista {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+/* ===== 10. CÓDIGO VAQUERO ===== */
+.atuendo {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin: 6px 0 14px;
+}
+.atuendo svg {
+  width: 62px;
+  height: 46px;
+  fill: var(--rojo);
+}
+.atuendo svg:first-child {
+  fill: var(--madera);
+}
+.atuendo svg:last-child {
+  width: 46px;
+  height: 52px;
+  fill: var(--tinta);
+}
+
+/* ===== PASE: boleto con talón ===== */
+.boleto {
+  display: flex;
+  margin: 46px 18px 0;
+  filter: drop-shadow(0 8px 0 rgba(43, 29, 20, 0.3));
+}
+.boleto-cuerpo,
+.boleto-talon {
+  padding: 18px 16px;
+  background: var(--paja);
+}
+.boleto-cuerpo {
+  flex: 1;
+  border-radius: 12px 0 0 12px;
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent 10px, #000 10.5px);
+  mask: radial-gradient(circle at 100% 50%, transparent 10px, #000 10.5px);
+}
+.boleto-talon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  border-left: 3px dashed var(--tinta);
+  border-radius: 0 12px 12px 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.boleto-talon svg {
+  width: 40px;
+  height: 40px;
+  fill: var(--rojo);
+}
+.boleto-titulo {
+  font-family: var(--font-titulo);
+  font-size: 1.2rem;
+}
+.boleto-reservado {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.boleto-nombre {
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* ===== 11. CONFIRMACIÓN ===== */
+.confirmar {
+  margin-top: 46px;
+  padding: 40px 22px 46px;
+  background: var(--paliacate) center / 88px, var(--rojo);
+  color: var(--crema);
+}
+.confirmar .titulo {
+  color: var(--crema);
+  text-shadow: 3px 3px 0 var(--tinta);
+}
+.confirmar > p,
+.rsvp-form {
+  position: relative;
+  padding: 0;
+}
+.rsvp-form {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--crema);
+  color: var(--tinta);
+}
+.rsvp-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.rsvp-form input,
+.rsvp-form textarea {
+  padding: 12px;
+  border: 2px solid var(--tinta-suave);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+}
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+  outline: 3px solid var(--paja);
+  border-color: var(--tinta);
+}
+
+/* ===== Flotante y pie ===== */
+.musica-flotante {
+  background: var(--paja);
+  color: var(--tinta);
+  box-shadow: 0 0 0 2px var(--tinta), 0 4px 0 2px var(--tinta);
+}
+.pie-mirai {
+  background: var(--tela), var(--mezclilla);
+  color: var(--crema);
+  --pie-titulo: var(--font-titulo);
+  --pie-acento: var(--paja);
+}
+
+/* ===== Aparición: cada bloque entra a su manera ===== */
+.bloque {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.7s var(--ease-salida);
+}
+.bloque.visible {
+  opacity: 1;
+  transform: none;
+}
+/* el letrero se cuelga con un vaivén */
+.letrero {
+  transform-origin: 50% 0;
+}
+.visible .letrero {
+  animation: cuelga 1s var(--ease-salida) 0.2s both;
+}
+@keyframes cuelga {
+  0% {
+    transform: rotate(-7deg);
+    opacity: 0;
+  }
+  40% {
+    transform: rotate(4deg);
+    opacity: 1;
+  }
+  70% {
+    transform: rotate(-1.5deg);
+  }
+}
+.programa.visible li {
+  animation: aparece 0.5s var(--ease-salida) both;
+}
+.programa.visible li:nth-child(2) { animation-delay: 0.06s; }
+.programa.visible li:nth-child(3) { animation-delay: 0.12s; }
+.programa.visible li:nth-child(4) { animation-delay: 0.17s; }
+.programa.visible li:nth-child(n + 5) { animation-delay: 0.21s; }
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* el cartel entra cuando se abre el corral */
+.cartel > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.7s var(--ease-salida);
+}
+.listo .cartel > * {
+  opacity: 1;
+  transform: none;
+}
+.listo .cartel > :nth-child(2) { transition-delay: 0.08s; }
+.listo .cartel > :nth-child(3) { transition-delay: 0.16s; }
+.listo .cartel > :nth-child(4) { transition-delay: 0.26s; }
+.listo .cartel > :nth-child(n + 5) { transition-delay: 0.34s; }
+.listo .cartel-grito {
+  transform: none;
+}
+
+/* ===== Movimiento reducido: solo aparecer ===== */
+@media (prefers-reduced-motion: reduce) {
+  .corral-mitad {
+    transition: opacity 0.4s ease;
+  }
+  .abierto .mitad-a,
+  .abierto .mitad-b {
+    transform: none;
+    opacity: 0;
+  }
+  .abierto .placa {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .corral-instruccion,
+  .sonando .herradura-dibujo,
+  .visible .letrero,
+  .programa.visible li,
+  .visible .cal-evento svg {
+    animation: none;
+  }
+  .bloque,
+  .cartel > * {
+    transform: none !important;
+    transition: opacity 0.4s ease;
+  }
+}
+/* Ultra es muy ancha: el nombre se ajusta para no partirse */
+.cartel-nombre {
+  font-size: clamp(2.5rem, 12.5vw, 3.8rem);
+  overflow-wrap: normal;
+}
+.cal-evento svg {
+  width: 36px;
+  height: 36px;
+}
+/* el estampado queda tenue detrás del texto para que se lea */
+.confirmar {
+  background: linear-gradient(rgba(184, 51, 42, 0.9), rgba(184, 51, 42, 0.9)), var(--paliacate) center / 88px, var(--rojo);
+}

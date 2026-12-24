@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#b8332a" />
+    <title>{{pagina.titulo}}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.6 8.4 9 .8-6.8 6 2 8.8L16 21.4 8.2 26l2-8.8-6.8-6 9-.8z' fill='%23e8b64c'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./assets/css/variables.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
+  </head>
+
+  <body translate="no" class="cerrado">
+    <!-- Modelo Vaquerito · "El rodeo de Santiago": cartel de rodeo infantil sobre papel kraft, mezclilla y paliacate.
+         Sirve para vaquerito, vaquerita o charro. Sin marcas ni personajes. Los textos se editan en contenido.json -->
+    <template id="plantilla">
+      <svg class="sprite" aria-hidden="true">
+        <!-- Dibujos propios de Mirai -->
+        <symbol id="estrella" viewBox="0 0 100 100"><path d="M50 4l11 27 29 2-22 19 7 28-25-15-25 15 7-28L10 33l29-2z" /></symbol>
+        <symbol id="herradura" viewBox="0 0 64 64"><path d="M14 58V30a18 18 0 0 1 36 0v28h-10V30a8 8 0 0 0-16 0v28z" /></symbol>
+        <symbol id="huella" viewBox="0 0 24 24"><path d="M4 22V12a8 8 0 0 1 16 0v10h-4v-9a4 4 0 0 0-8 0v9z" /></symbol>
+        <symbol id="sombrero" viewBox="0 0 64 40"><path d="M20 24c0-14 4-20 8-20 3 0 3 3 4 3s1-3 4-3c4 0 8 6 8 20zM2 26c6 6 18 10 30 10s24-4 30-10c-4-1-8 1-12 2-6 2-12 2-18 2s-12 0-18-2c-4-1-8-3-12-2z" /></symbol>
+        <symbol id="bota" viewBox="0 0 48 56"><path d="M12 2h18v26c0 4 2 6 6 8l8 4c3 2 3 8-2 8H8c-3 0-4-2-4-4V40l8-6z" /></symbol>
+        <symbol id="paliacate" viewBox="0 0 56 40"><path d="M2 4h52L28 38z" /><circle cx="18" cy="12" r="2" fill="var(--crema)" /><circle cx="38" cy="12" r="2" fill="var(--crema)" /><circle cx="28" cy="22" r="2" fill="var(--crema)" /></symbol>
+        <symbol id="ico-nota" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v11a3 3 0 1 1-2-2.8V6.3l-8 1.3z" /></symbol>
+      </svg>
+
+      <!-- 1. APERTURA: el paliacate se parte en diagonal al tocar la estrella de sheriff -->
+      <div class="corral" id="corral">
+        <span class="corral-mitad mitad-a" aria-hidden="true"></span>
+        <span class="corral-mitad mitad-b" aria-hidden="true"></span>
+        <p class="corral-arriba">{{apertura.arriba}}</p>
+        <button class="placa" id="abrir" aria-label="{{apertura.botonAria}}">
+          <svg aria-hidden="true"><use href="#estrella" /></svg>
+          <span>{{apertura.edad}}</span>
+        </button>
+        <p class="corral-instruccion">{{apertura.instruccion}}</p>
+      </div>
+
+      <main class="rancho" id="invitationContent">
+        <!-- 2. CARTEL DE RODEO (portada) -->
+        <header class="cartel">
+          <p class="cartel-grito">{{portada.grito}}</p>
+          <p class="cartel-presenta">{{portada.presenta}}</p>
+          <div class="cartel-foto">
+            <img src="{{portada.foto}}" alt="{{portada.fotoAlt}}" width="1000" height="1250" fetchpriority="high" />
+          </div>
+          <h1 class="cartel-nombre">{{portada.nombre}}</h1>
+          <p class="cartel-cumple">
+            {{portada.cumple}}
+            <span class="placa-chica"><svg aria-hidden="true"><use href="#estrella" /></svg><b>{{portada.edad}}</b></span>
+            {{portada.edadTexto}}
+          </p>
+          <p class="cartel-fecha">{{portada.fecha}}</p>
+        </header>
+
+        <!-- 3. MÚSICA: la herradura es el botón -->
+        {{#musica}}
+        <section class="musica" id="seccionMusica">
+          <button class="herradura" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
+            <svg class="herradura-dibujo" aria-hidden="true"><use href="#herradura" /></svg>
+            <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          </button>
+          <div class="musica-texto">
+            <p class="etiqueta">{{musica.etiqueta}}</p>
+            <p class="musica-cancion">{{musica.cancion}}</p>
+            <p class="musica-artista">{{musica.artista}}</p>
+            <div class="musica-progreso" aria-hidden="true"><span id="progressBar"></span></div>
+          </div>
+          <audio id="music" loop preload="none" src="{{musica.archivo}}"></audio>
+        </section>
+        {{/musica}}
+
+        <!-- 4. NOTA DE LOS PAPÁS: bolsillo de mezclilla con costuras -->
+        {{#dedicatoria}}
+        <section class="bolsillo bloque">
+          <h2>{{dedicatoria.titulo}}</h2>
+          <p>{{dedicatoria.texto}}</p>
+          <p class="firma">{{dedicatoria.firma}}</p>
+        </section>
+        {{/dedicatoria}}
+
+        <!-- 5. INVITACIÓN: letrero de madera con la fecha y el corral de la cuenta regresiva -->
+        {{#invitacion}}
+        <section class="seccion bloque">
+          <h2 class="titulo">{{invitacion.titulo}}</h2>
+          <p>{{invitacion.texto}}</p>
+          <dl class="familia">
+            {{#invitacion.familia}}
+            <div><dt>{{titulo}}</dt><dd>{{nombres}}</dd></div>
+            {{/invitacion.familia}}
+          </dl>
+          <div class="letrero">
+            <span class="clavo" aria-hidden="true"></span><span class="clavo" aria-hidden="true"></span>
+            <p class="letrero-fecha">{{invitacion.letrero}}</p>
+            <p class="letrero-hora">{{invitacion.hora}}</p>
+          </div>
+          {{#cuentaRegresiva}}
+          <p class="etiqueta cerca-titulo">{{cuentaRegresiva.titulo}}</p>
+          <div class="cerca">
+            <div><span class="time_number" id="dias">0</span><small>{{cuentaRegresiva.dias}}</small></div>
+            <div><span class="time_number" id="horas">0</span><small>{{cuentaRegresiva.horas}}</small></div>
+            <div><span class="time_number" id="minutos">0</span><small>{{cuentaRegresiva.minutos}}</small></div>
+            <div><span class="time_number" id="segundos">0</span><small>{{cuentaRegresiva.segundos}}</small></div>
+          </div>
+          {{/cuentaRegresiva}}
+        </section>
+        {{/invitacion}}
+
+        <!-- 6. CALENDARIO: el día lleva una estrella de sheriff -->
+        {{#calendario}}
+        <section class="seccion seccion-mezclilla bloque">
+          <h2 class="titulo">{{calendario.titulo}}</h2>
+          <div class="calendario" id="calendario"></div>
+          <div class="botones">
+            <a class="boton" id="btnGoogleCal" href="#" target="_blank" rel="noopener">{{calendario.botonGoogle}}</a>
+            <button class="boton boton-claro" id="btnIcs" type="button">{{calendario.botonIcs}}</button>
+          </div>
+        </section>
+        {{/calendario}}
+
+        <!-- 7. UBICACIÓN: el camino de herraduras hasta el rancho -->
+        {{#ubicaciones}}
+        <section class="seccion bloque">
+          <h2 class="titulo">{{ubicaciones.titulo}}</h2>
+          {{#ubicaciones.lugares}}
+          <div class="lugar">
+            <div class="huellas" aria-hidden="true">
+              <svg><use href="#huella" /></svg><svg><use href="#huella" /></svg><svg><use href="#huella" /></svg><svg><use href="#huella" /></svg>
+            </div>
+            <p class="lugar-hora">{{hora}}</p>
+            <h3>{{titulo}}</h3>
+            <p>{{lugar}}</p>
+            <a class="boton" href="{{mapa}}" target="_blank" rel="noopener">{{boton}}</a>
+          </div>
+          {{/ubicaciones.lugares}}
+        </section>
+        {{/ubicaciones}}
+
+        <!-- 8. PROGRAMA DEL RODEO: impreso como un cartel antiguo -->
+        {{#cronograma}}
+        <section class="programa bloque">
+          <h2>{{cronograma.titulo}}</h2>
+          <ol>
+            {{#cronograma.actividades}}
+            <li><span class="programa-hora">{{hora}}</span><span class="programa-act">{{actividad}}</span></li>
+            {{/cronograma.actividades}}
+          </ol>
+        </section>
+        {{/cronograma}}
+
+        <!-- 9. GALERÍA: fotos instantáneas colgadas de la cerca -->
+        {{#galeria}}
+        <section class="seccion bloque galeria">
+          <h2 class="titulo">{{galeria.titulo}}</h2>
+          <div class="tendedero">
+            {{#galeria.fotos}}
+            <figure class="instantanea">
+              <img src="{{foto}}" alt="{{alt}}" width="800" height="1000" loading="lazy" />
+              <figcaption>{{pie}}</figcaption>
+            </figure>
+            {{/galeria.fotos}}
+          </div>
+          <p class="pista">{{galeria.pista}}</p>
+        </section>
+        {{/galeria}}
+
+        <!-- 10. CÓDIGO VAQUERO: vestimenta y regalos -->
+        {{#codigo}}
+        <section class="seccion bloque">
+          <h2 class="titulo">{{codigo.titulo}}</h2>
+          <div class="atuendo" aria-hidden="true">
+            <svg><use href="#sombrero" /></svg><svg><use href="#paliacate" /></svg><svg><use href="#bota" /></svg>
+          </div>
+          <p class="texto-grande">{{codigo.texto}}</p>
+          <h3 class="subtitulo">{{codigo.regalosTitulo}}</h3>
+          <p>{{codigo.regalosTexto}}</p>
+        </section>
+        {{/codigo}}
+
+        <!-- PASE (boletos digitales): boleto del rodeo con talón; solo aparece cuando el link trae ?id=CODIGO -->
+        {{#boletos}}
+        <div class="boleto" data-boleto="{{boletos.evento}}" hidden>
+          <div class="boleto-cuerpo">
+            <p class="boleto-titulo">{{boletos.titulo}}</p>
+            <p class="boleto-reservado">{{boletos.reservado}}</p>
+            <p class="boleto-nombre" data-boleto-nombre></p>
+          </div>
+          <div class="boleto-talon">
+            <svg aria-hidden="true"><use href="#estrella" /></svg>
+            <p data-boleto-lugares></p>
+          </div>
+        </div>
+        {{/boletos}}
+
+        <!-- 11. CONFIRMACIÓN por WhatsApp -->
+        {{#confirmacion}}
+        <section class="confirmar bloque" data-confirma-whatsapp>
+          <h2 class="titulo">{{confirmacion.titulo}}</h2>
+          <p>{{confirmacion.texto}}</p>
+          <form class="rsvp-form">
+            <label>{{confirmacion.campoNombre}}<input name="nombre" type="text" autocomplete="name" required /></label>
+            <label>{{confirmacion.campoAsistentes}}<input name="personas" type="number" min="1" value="1" inputmode="numeric" required /></label>
+            <label>{{confirmacion.campoMensaje}}<textarea name="mensaje" rows="2"></textarea></label>
+            <button type="submit" class="boton">{{confirmacion.boton}}</button>
+          </form>
+        </section>
+        {{/confirmacion}}
+
+        <!-- Pie de Mirai: igual en todos los modelos, no se quita -->
+        {{#footer}}
+        <footer class="pie-mirai">
+          <svg class="pie-logo" viewBox="50 0 166 180" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 62.68,106 c -1.24,-5.17 6.22,-42.65 14.58,-36.64 c 2.72,2.72 16.16,8.98 13.97,13.57 c -8.82,16.32 -8.01,35.44 2.62,50.72 c 1.11,2.06 7.01,7.63 6.76,9.66 c -3.05,5.15 -7.54,10.67 -11.53,15.17 c -1.25,0.46 -2.36,0.18 -3.31,-0.84 c -14.8,-12.99 -23.01,-32.01 -23.09,-51.64 Z M 168.07,142.99 c 0.22,-0.62 0.5,-1.2 0.86,-1.76 c 15.33,-16.17 19.27,-38.33 8.52,-58.23 c -0.24,-0.8 -0.33,-1.61 -0.25,-2.44 c 1.55,-3.02 11.67,-9.46 14.94,-11.67 c 2.06,-0.78 3.59,-0.17 4.6,1.83 c 15.96,28.01 11,63.84 -12.5,86 c -1,0.98 -2.17,1.56 -3.52,1.75 c -2.92,-1.62 -11.31,-12.47 -12.65,-15.48 Z M 94.08,163 c 0.43,-1.03 0.99,-1.98 1.67,-2.85 c 2.49,-2.27 8.31,-12.88 11.57,-12.65 c 14.79,6.3 27.66,9.44 43.68,3.98 c 3.02,-0.5 9.89,-5.65 12.53,-3.43 c 3.34,3.94 6.55,7.98 9.65,12.12 c 1.27,1.75 2.17,3.09 0.33,4.88 c -8.95,7.32 -27.46,12.29 -39.03,11.7 c -9.93,0.9 -35.18,-5.02 -40.4,-13.75 Z" /><path fill="#a5cd39" fill-rule="evenodd" d="M 96.96,62 c 1.08,-45.55 69.3,-49.34 74.6,-2.38 c 1.78,22.01 -19.68,32.99 -29.75,49.71 c -2.48,3.8 -4.95,7.57 -7.44,11.31 c -0.42,-0.02 -0.75,-0.19 -1,-0.53 c -7.88,-13.42 -17.26,-24.72 -28.05,-35.86 c -5.47,-6.42 -8.25,-13.83 -8.36,-22.25 Z" /></svg>
+          <p>{{footer.texto}} {{footer.marca}}</p>
+          <p class="pie-frase">{{footer.frase}}</p>
+          <a class="pie-whatsapp" href="{{footer.whatsapp}}" target="_blank" rel="noopener">{{footer.whatsappTexto}}</a>
+          <nav aria-label="Redes de Mirai">
+            <a href="{{footer.instagram}}" target="_blank" rel="noopener">Instagram</a>
+            <a href="{{footer.facebook}}" target="_blank" rel="noopener">Facebook</a>
+            <a href="{{footer.tiktok}}" target="_blank" rel="noopener">TikTok</a>
+          </nav>
+          <small>{{footer.anio}}</small>
+        </footer>
+        {{/footer}}
+      </main>
+
+      {{#musica}}<button class="musica-flotante" id="musicFloat" aria-label="{{musica.botonFlotanteAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-nota" /></svg></button>{{/musica}}
+
+      <script src="./assets/js/main.js"></script>
+      {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
+    </template>
+
+    <script src="./assets/js/motor.js"></script>
+  </body>
+</html>

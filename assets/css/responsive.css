@@ -1,0 +1,14 @@
+/* Tablets y escritorio: el cartel queda centrado sobre el paliacate */
+@media (min-width: 768px) {
+  body {
+    background: var(--paliacate) center / 88px, var(--rojo);
+  }
+  .rancho {
+    max-width: 460px;
+    margin: 48px auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--kraft);
+    box-shadow: 0 0 0 6px var(--crema), 0 30px 60px rgba(43, 29, 20, 0.45);
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usan la cuenta regresiva y el calendario. El pase solo aparece si el link trae ?id=CODIGO. Sirve para vaquerito, vaquerita o charro: cambia nombre, fotos y textos.",
+  "pagina": {
+    "titulo": "¡Yiija! Santiago cumple 3 · El rodeo de Santiago"
+  },
+  "evento": {
+    "inicio": "2027-05-22T14:00",
+    "duracionHoras": 5,
+    "tituloCalendario": "Rodeo de Santiago (3 años)",
+    "lugarCalendario": "Rancho El Mezquite, Camino a San Miguel km 4"
+  },
+  "apertura": {
+    "arriba": "Se abre el corral",
+    "instruccion": "Toca la estrella",
+    "edad": "3",
+    "botonAria": "Tocar la estrella y abrir la invitación"
+  },
+  "portada": {
+    "grito": "¡Yiija!",
+    "presenta": "Gran rodeo de cumpleaños",
+    "foto": "./assets/img/portada.webp",
+    "fotoAlt": "Santiago con sombrero de paja y paliacate rojo",
+    "nombre": "Santiago",
+    "cumple": "cumple",
+    "edad": "3",
+    "edadTexto": "añitos",
+    "fecha": "Sábado 22 de mayo · 2:00 p. m."
+  },
+  "musica": {
+    "etiqueta": "Música del rancho",
+    "archivo": "./assets/music/cancion.mp3",
+    "cancion": "Trote del potrillo",
+    "artista": "Canción original de Mirai",
+    "botonAria": "Reproducir o pausar la canción",
+    "botonFlotanteAria": "Pausar o reproducir la música"
+  },
+  "dedicatoria": {
+    "titulo": "Una nota de mamá y papá",
+    "texto": "Tres años de botas llenas de tierra, carcajadas y caballitos de palo. Queremos festejarlos con la gente que más quiere nuestro vaquerito.",
+    "firma": "Lucía y Diego"
+  },
+  "invitacion": {
+    "titulo": "¡Estás invitado a mi rodeo!",
+    "texto": "Habrá ponis, piñata, pastel y mucho espacio para correr. Ven con toda tu familia.",
+    "familia": [
+      { "titulo": "Mis papás", "nombres": "Lucía Herrera y Diego Salas" },
+      { "titulo": "Mis padrinos", "nombres": "Rosa Salas y Tomás Herrera" }
+    ],
+    "letrero": "Sábado 22 de mayo",
+    "hora": "2:00 de la tarde"
+  },
+  "cuentaRegresiva": {
+    "titulo": "Faltan para el rodeo",
+    "dias": "días",
+    "horas": "horas",
+    "minutos": "min",
+    "segundos": "seg"
+  },
+  "calendario": {
+    "titulo": "Apártalo en tu calendario",
+    "botonGoogle": "Google Calendar",
+    "botonIcs": "Apple / Outlook"
+  },
+  "ubicaciones": {
+    "titulo": "Cómo llegar al rancho",
+    "lugares": [
+      {
+        "titulo": "Rancho El Mezquite",
+        "hora": "2:00 a 7:00 p. m.",
+        "lugar": "Camino a San Miguel km 4. Hay estacionamiento junto al corral.",
+        "mapa": "https://maps.google.com/?q=Rancho",
+        "boton": "Abrir el mapa"
+      }
+    ]
+  },
+  "cronograma": {
+    "titulo": "Programa del rodeo",
+    "actividades": [
+      { "hora": "2:00", "actividad": "Llegada de los vaqueros" },
+      { "hora": "2:30", "actividad": "Paseo en poni" },
+      { "hora": "4:00", "actividad": "Comida del rancho" },
+      { "hora": "5:00", "actividad": "¡A romper la piñata!" },
+      { "hora": "6:00", "actividad": "Las mañanitas y el pastel" }
+    ]
+  },
+  "galeria": {
+    "titulo": "El vaquerito",
+    "pista": "Desliza para ver más fotos",
+    "fotos": [
+      { "foto": "./assets/img/foto1.webp", "alt": "Santiago con sombrero mirando los caballos tras la cerca", "pie": "Viendo a los caballos" },
+      { "foto": "./assets/img/foto2.webp", "alt": "Santiago caminando por el campo con camisa de cuadros", "pie": "De paseo" },
+      { "foto": "./assets/img/foto3.webp", "alt": "Santiago sentado con sombrero y botas", "pie": "Listo para el rodeo" }
+    ]
+  },
+  "codigo": {
+    "titulo": "Código vaquero",
+    "texto": "Ven de vaquero: sombrero, botas y paliacate. ¡Los niños también!",
+    "regalosTitulo": "¿Regalo?",
+    "regalosTexto": "Tu visita es lo más importante. Si quieres traerle algo, le encantan los caballos y los tractores."
+  },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Boleto del rodeo",
+    "reservado": "Admite a"
+  },
+  "confirmacion": {
+    "titulo": "Ensilla tu caballo",
+    "texto": "Confírmanos si vienes para apartar tu lugar en el corral.",
+    "whatsapp": "525500000000",
+    "campoNombre": "Nombre del vaquero",
+    "campoAsistentes": "¿Cuántos vienen? (niños y adultos)",
+    "campoMensaje": "Mensaje para Santiago (opcional)",
+    "boton": "Confirmar por WhatsApp",
+    "mensajeWhatsapp": {
+      "saludo": "¡Hola! Confirmo que vamos al rodeo de Santiago.",
+      "nombre": "Nombre",
+      "asistentes": "Asistentes",
+      "mensaje": "Mensaje"
+    }
+  },
+  "footer": {
+    "texto": "Invitación diseñada por",
+    "marca": "Mirai Contenido Digital",
+    "frase": "El futuro conecta.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Vaquerito%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsappTexto": "Quiero una invitación así",
+    "instagram": "https://www.instagram.com/mirai.cdigital/",
+    "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
+    "tiktok": "https://www.tiktok.com/@mirai_contenidodigital",
+    "anio": "© 2026"
+  }
+}

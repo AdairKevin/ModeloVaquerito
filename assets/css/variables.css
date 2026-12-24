@@ -1,0 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Ultra&family=Rubik:wght@400;600;800&display=swap");
+/* "El rodeo de Santiago": kraft, mezclilla, rojo paliacate y paja. Edita aquí colores y tipografías */
+:root {
+  --kraft: #d8b98b;
+  --crema: #f6ecd8;
+  --rojo: #b8332a;
+  --rojo-2: #8f241d;
+  --mezclilla: #2d4a6d;
+  --mezclilla-2: #223a57;
+  --paja: #e8b64c;
+  --madera: #8a5a33;
+  --tinta: #2b1d14;
+  --tinta-suave: #5c4636;
+  --font-titulo: "Ultra", "Rockwell", serif;
+  --font-texto: "Rubik", system-ui, sans-serif;
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-movimiento: cubic-bezier(0.77, 0, 0.175, 1);
+  /* estampado de paliacate dibujado por Mirai (lágrimas, florecitas y puntos) */
+  --paliacate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='%23f6ecd8'%3E%3Cpath d='M22 8c10 0 14 10 8 18-4 5-12 6-14 14-3-10-6-16-4-24 1-5 5-8 10-8z' opacity='.9'/%3E%3Cpath d='M66 52c10 0 14 10 8 18-4 5-12 6-14 14-3-10-6-16-4-24 1-5 5-8 10-8z' opacity='.9'/%3E%3Ccircle cx='66' cy='18' r='3'/%3E%3Ccircle cx='58' cy='18' r='1.6'/%3E%3Ccircle cx='74' cy='18' r='1.6'/%3E%3Ccircle cx='66' cy='10' r='1.6'/%3E%3Ccircle cx='66' cy='26' r='1.6'/%3E%3Ccircle cx='22' cy='62' r='3'/%3E%3Ccircle cx='14' cy='62' r='1.6'/%3E%3Ccircle cx='30' cy='62' r='1.6'/%3E%3Ccircle cx='22' cy='54' r='1.6'/%3E%3Ccircle cx='22' cy='70' r='1.6'/%3E%3Ccircle cx='44' cy='44' r='1.4'/%3E%3Ccircle cx='4' cy='44' r='1.4'/%3E%3Ccircle cx='44' cy='4' r='1.4'/%3E%3Ccircle cx='84' cy='84' r='1.4'/%3E%3C/g%3E%3Cpath d='M22 13c5 1 6 7 2 11' fill='none' stroke='%232b1d14' stroke-width='1.6'/%3E%3Cpath d='M66 57c5 1 6 7 2 11' fill='none' stroke='%232b1d14' stroke-width='1.6'/%3E%3C/svg%3E");
+  /* trama de mezclilla */
+  --tela: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 4px);
+}
