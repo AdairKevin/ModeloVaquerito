@@ -1,0 +1,105 @@
+/* =====================================================================
+   SECCIONES TEMÁTICAS Y ANIMACIONES (2026-12-24)
+   Secciones exclusivas de este modelo. Los textos están en contenido.json.
+   ===================================================================== */
+:root {
+  --t-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.t-tocar {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.16s var(--t-ease);
+}
+.t-tocar:active {
+  scale: 0.95;
+}
+.t-tocar:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.t-tocar svg {
+  display: block;
+  overflow: visible;
+}
+/* renglón donde aparece la respuesta: aparta su lugar para que nada brinque */
+.t-voz {
+  display: grid;
+  place-content: center;
+  min-height: 4.8em;
+  margin: 14px auto 0;
+  max-width: 21em;
+  text-align: center;
+  text-wrap: balance;
+}
+.t-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* adornos que flotan en la portada */
+/* Los adornos van detrás del texto y de las fotos */
+:has(> .t-ambiente) { isolation: isolate; }
+.t-ambiente {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.t-ambiente span {
+  position: absolute;
+  top: -30px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: 0;
+  animation: t-cae var(--d) linear var(--r) infinite;
+}
+.t-ambiente.sube span {
+  top: auto;
+  bottom: -20px;
+  animation-name: t-sube;
+}
+.t-ambiente.fuera span {
+  animation-play-state: paused;
+}
+@keyframes t-cae {
+  8%, 80% { opacity: var(--o, 0.8); }
+  100% { opacity: 0; transform: translate(var(--v), 105vh) rotate(var(--g)); }
+}
+@keyframes t-sube {
+  12%, 60% { opacity: var(--o, 0.8); }
+  100% { opacity: 0; transform: translate(var(--v), -80vh); }
+}
+
+.t-corral { display: block; width: 100%; margin-top: 16px; border: 4px solid var(--madera) !important; border-radius: 10px; background: linear-gradient(#bcd6e2, #f6ecd8 70%) !important; overflow: hidden; }
+.t-corral svg { width: 100%; height: auto; }
+.t-soga { transform-origin: 160px 40px; }
+.t-soga { animation: t-giralazo 1.1s linear infinite; }
+@keyframes t-giralazo { 0% { transform: translate(-14px, 4px) rotate(-7deg); } 25% { transform: translate(0, -3px) rotate(0); } 50% { transform: translate(14px, 4px) rotate(7deg); } 75% { transform: translate(0, 8px); } 100% { transform: translate(-14px, 4px) rotate(-7deg); } }
+[data-paso="1"] .t-soga { animation: t-falla1 0.8s var(--t-ease), t-giralazo 1.1s linear 0.8s infinite; }
+[data-paso="2"] .t-soga { animation: t-falla2 0.8s var(--t-ease), t-giralazo 1.1s linear 0.8s infinite; }
+[data-paso="3"] .t-soga { transform: translate(0, 100px) scale(0.52, 0.6); animation: t-atina 0.9s var(--t-ease); }
+@keyframes t-falla1 { 50% { transform: translate(-100px, 140px) scale(0.9); } }
+@keyframes t-falla2 { 50% { transform: translate(84px, 134px) scale(0.9); } }
+@keyframes t-atina { from { transform: translate(0, 0); } 35% { transform: translate(0, -22px) scale(1.1); } 75% { transform: translate(0, 108px) scale(0.6, 0.6); } }
+[data-paso="3"] svg { animation: t-festeja 0.5s ease 0.6s; }
+@keyframes t-festeja { 30% { transform: rotate(-1.5deg); } 70% { transform: rotate(1.5deg); } }
+.t-lazo .t-voz { font-family: var(--font-titulo); font-size: 1.15rem; line-height: 1.25; }
+.cartel { position: relative; }
+.t-ambiente span { width: 3px; height: calc(var(--s) * 1.6); border-radius: 2px; background: #b07f2c; }
+
+/* Movimiento reducido: todo queda en su lugar, sin desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  [class^="t-"], [class^="t-"] *, [class*=" t-"], [class*=" t-"] * {
+    animation: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+}

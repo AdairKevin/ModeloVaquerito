@@ -104,6 +104,16 @@
       }
     ]
   },
+  "lazo": {
+    "titulo": "Practica tu lazo",
+    "texto": "Todo vaquero que se respete sabe lazar. A ver qué tal andas.",
+    "boton": "Toca para lanzar la soga",
+    "intentos": [
+      "¡Uy! Se fue de largo. Otra vez.",
+      "¡Casi, casi! Una más.",
+      "¡Lo lazaste! Ya puedes entrar al rodeo."
+    ]
+  },
   "galeria": {
     "titulo": "El vaquerito",
     "pista": "Desliza para ver más fotos",
