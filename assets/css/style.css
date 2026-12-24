@@ -374,8 +374,8 @@
   font-weight: 600;
 }
 /* Cuenta regresiva: tablas de la cerca */
-.cerca-titulo {
-  margin-top: 36px;
+.seccion .cerca-titulo {
+  margin-top: 48px;
 }
 .cerca {
   position: relative;
